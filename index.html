@@ -60,8 +60,12 @@
       </nav>
 
       <div class="player-mini">
-        <span class="player-level" id="navLevel">LVL 1</span>
-        <span id="navXP">0 XP</span>
+        <img class="hud-avatar" src="assets/images/adventurer_debugger_avatar_1796921343436.jpg" alt="">
+        <div class="hud-details">
+          <span class="hud-label">ADVENTURER <strong class="player-level" id="navLevel">LVL 1</strong></span>
+          <div class="hud-track" aria-hidden="true"><span id="hudProgress"></span></div>
+          <span id="navXP">0 XP</span>
+        </div>
       </div>
     </header>
 
@@ -414,7 +418,7 @@ console.log("The Codeverse awaits!");
         </div>
 
         <div class="progress-art reveal">
-          <img src="assets/images/progress_adventurer_sanctuary_1797189804050.jpg" alt="Adventurer sanctuary">
+          <img src="assets/images/library_academy_sanctuary_1796925245579.jpg" alt="Adventurer sanctuary">
         </div>
 
         <div class="profile-panel">
@@ -491,8 +495,10 @@ console.log("The Codeverse awaits!");
   </div>
 
   <!-- NOTIFICATION -->
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="js/data.js"></script>
+<script src="js/lessons.js"></script>
 <script src="js/app.js"></script>
 <script src="js/compiler.js"></script>
 

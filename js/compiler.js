@@ -135,7 +135,7 @@ button {
 
           self.postMessage({
             success: true,
-            output: logs.length ? logs.join("\\\\n") : "Code executed successfully. No output."
+            output: logs.length ? logs.join("\\n") : "Code executed successfully. No output."
           });
         } catch(error) {
           self.postMessage({
@@ -202,11 +202,7 @@ button {
     showOutput("HTML preview is ready.", "success");
 
     const preview = document.getElementById("codePreview");
-
-    if (preview) {
-      preview.srcdoc = code;
-      return;
-    }
+    if (preview) preview.remove();
 
     const container = document.createElement("div");
     container.id = "codePreview";
@@ -229,21 +225,12 @@ button {
 
     if (preview) preview.remove();
 
-    const previewBox = document.createElement("div");
+    const previewBox = document.createElement("iframe");
     previewBox.id = "codePreview";
-    previewBox.style.cssText =
-      "background:white;color:#222;padding:25px;margin-top:15px;border-radius:10px;min-height:150px;";
-
-    const style = document.createElement("style");
-    style.textContent = code;
-
-    const heading = document.createElement("h2");
-    heading.textContent = "CSS Preview";
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = "Your CSS styles are being previewed here.";
-
-    previewBox.append(style, heading, paragraph);
+    previewBox.title = "CSS code preview";
+    previewBox.setAttribute("sandbox", "");
+    previewBox.style.cssText = "width:100%;height:240px;background:white;border:0;margin-top:15px";
+    previewBox.srcdoc = `<style>${code.replace(/<\/style/gi, '<\\/style')}</style><h1>CSS Preview</h1><p>Your CSS styles are being previewed here.</p><button>Example button</button>`;
     output.insertAdjacentElement("afterend", previewBox);
 
     showOutput("CSS applied to the preview.", "success");
