@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0F0D">
+  <title>Debug Quest | The Codeverse Awakens</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- CINEMATIC WORLD INTRO -->
+  <div id="worldIntro" class="world-intro">
+    <div class="intro-image"></div>
+    <div class="intro-overlay"></div>
+
+    <div class="intro-content">
+      <p class="intro-eyebrow">A NEW ADVENTURE BEGINS</p>
+      <h1>THE CODEVERSE</h1>
+      <h2>AWAKENS</h2>
+      <p>Six fallen kingdoms. Five programming disciplines. One debugger.</p>
+      <button id="enterWorld" class="primary-button">
+        ENTER THE CODEVERSE
+      </button>
+      <span class="intro-hint">Prepare yourself, adventurer</span>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="app" class="app-shell">
+
+    <!-- NAVIGATION -->
+    <header class="topbar">
+      <a href="#hero-section" class="brand">
+        <span class="brand-symbol">✦</span>
+        <span>DEBUG <strong>QUEST</strong></span>
+      </a>
+
+      <button id="menuToggle" class="menu-toggle" aria-label="Open navigation">
+        ☰
+      </button>
+
+      <nav id="mainNav">
+        <a href="#hero-section">Home</a>
+        <a href="#language-section">Languages</a>
+        <a href="#world-map-section">World Map</a>
+        <a href="#skill-tree-section">Skills</a>
+        <a href="#kingdom-missions-section">Missions</a>
+        <a href="#boss-arena-section">Boss Arena</a>
+        <a href="#library-section">Library</a>
+        <a href="#playground-section">Playground</a>
+        <a href="#progress-section">Progress</a>
+      </nav>
+
+      <div class="player-mini">
+        <span class="player-level" id="navLevel">LVL 1</span>
+        <span id="navXP">0 XP</span>
+      </div>
+    </header>
+
+    <div class="scroll-indicator">
+      <div id="scrollProgress"></div>
+    </div>
+
+    <main>
+
+      <!-- 01: THE CODEVERSE -->
+      <section id="hero-section" class="chapter hero-section">
+        <div class="hero-art"></div>
+        <div class="hero-shade"></div>
+
+        <div class="chapter-content hero-content reveal">
+          <p class="eyebrow">DEBUG QUEST · THE BATTLE AGAINST BUGS</p>
+
+          <h1>
+            THE CODEVERSE
+            <br>
+            <span>NEEDS A HERO.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Six fallen kingdoms. Five programming disciplines.
+            One debugger.
+          </p>
+
+          <p class="hero-description">
+            Descend into an enchanted coding realm across Java,
+            JavaScript, Python, HTML, and CSS — awaken ancient
+            skills, repair corrupted trials, vanquish multi-stage
+            Kingdom Bosses, and master your craft as you journey deeper.
+          </p>
+
+          <div class="hero-actions">
+            <button class="primary-button" data-scroll="language-section">
+              ⚔ START YOUR ADVENTURE
+            </button>
+
+            <button class="secondary-button" data-scroll="world-map-section">
+              ◈ WORLD MAP
+            </button>
+
+            <button class="secondary-button" data-scroll="library-section">
+              ✧ LIBRARY
+            </button>
+          </div>
+
+          <div class="hero-links">
+            <span>5 Language Portals</span>
+            <span>6 Kingdoms</span>
+            <button data-scroll="playground-section">Code Playground</button>
+            <button id="replayIntro">Replay Intro</button>
+          </div>
+
+          <div class="stats-strip">
+            <div>
+              <small>Codeverse Restoration</small>
+              <strong id="restoration">0%</strong>
+              <span><b id="heroQuests">0</b> Trials Cleared</span>
+            </div>
+
+            <div>
+              <small>Kingdom Bosses</small>
+              <strong id="heroBosses">0 Slain</strong>
+              <span>Bosses Defeated</span>
+            </div>
+
+            <div>
+              <small>Library Mastery</small>
+              <strong id="heroLessons">0</strong>
+              <span>Lessons Completed</span>
+            </div>
+
+            <div>
+              <small>Adventurer Standing</small>
+              <strong id="heroLevel">Lvl 1</strong>
+              <span id="heroXP">0 Total XP Earned</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02: LANGUAGE PORTALS -->
+      <section id="language-section" class="chapter language-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">CHAPTER 02 · CHOOSE YOUR DISCIPLINE</p>
+          <h2>THE FIVE <span>LANGUAGE PORTALS</span></h2>
+          <p>Every language opens a different path to mastery.</p>
+        </div>
+
+        <div class="language-grid">
+
+          <article class="language-card" data-language="java">
+            <img src="assets/images/portal_java_fortress_1796922341031.jpg" alt="Java portal">
+            <div class="card-shade"></div>
+            <div class="language-info">
+              <span>01 · THE FORTRESS</span>
+              <h3>JAVA</h3>
+              <p>Master the foundations of programming.</p>
+              <button class="portal-button">ENTER PORTAL ↗</button>
+            </div>
+          </article>
+
+          <article class="language-card" data-language="javascript">
+            <img src="assets/images/portal_js_realm_1796922343372.jpg" alt="JavaScript portal">
+            <div class="card-shade"></div>
+            <div class="language-info">
+              <span>02 · THE REALM</span>
+              <h3>JAVASCRIPT</h3>
+              <p>Bring interactive worlds to life.</p>
+              <button class="portal-button">ENTER PORTAL ↗</button>
+            </div>
+          </article>
+
+          <article class="language-card" data-language="python">
+            <img src="assets/images/portal_python_domain_1796922343457.jpg" alt="Python portal">
+            <div class="card-shade"></div>
+            <div class="language-info">
+              <span>03 · THE DOMAIN</span>
+              <h3>PYTHON</h3>
+              <p>Explore elegant logic and powerful solutions.</p>
+              <button class="portal-button">ENTER PORTAL ↗</button>
+            </div>
+          </article>
+
+          <article class="language-card" data-language="html">
+            <img src="assets/images/portal_html_kingdom_1796922342950.jpg" alt="HTML portal">
+            <div class="card-shade"></div>
+            <div class="language-info">
+              <span>04 · THE KINGDOM</span>
+              <h3>HTML</h3>
+              <p>Build the structure of the digital world.</p>
+              <button class="portal-button">ENTER PORTAL ↗</button>
+            </div>
+          </article>
+
+          <article class="language-card" data-language="css">
+            <img src="assets/images/portal_css_dimension_1796922344423.jpg" alt="CSS portal">
+            <div class="card-shade"></div>
+            <div class="language-info">
+              <span>05 · THE DIMENSION</span>
+              <h3>CSS</h3>
+              <p>Transform structures into visual experiences.</p>
+              <button class="portal-button">ENTER PORTAL ↗</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 03: WORLD MAP -->
+      <section id="world-map-section" class="chapter world-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">CHAPTER 03 · EXPLORE THE REALM</p>
+          <h2>THE WORLD OF <span>CODEVERSE</span></h2>
+          <p>Six kingdoms. Six challenges. One interconnected world.</p>
+        </div>
+
+        <div class="world-map-art reveal">
+          <img
+            src="assets/images/fantasy_continent_codeverse_map_1797181257428.jpg"
+            alt="The Codeverse fantasy world map">
+          <div class="map-caption">THE SIX FALLEN KINGDOMS</div>
+        </div>
+
+        <div id="kingdomGrid" class="kingdom-grid">
+          <button class="kingdom-card" data-kingdom="syntax-forest">
+            <span>01</span>
+            <strong>Syntax Forest</strong>
+            <small>Repair the corrupted syntax</small>
+          </button>
+
+          <button class="kingdom-card" data-kingdom="loop-labyrinth">
+            <span>02</span>
+            <strong>Loop Labyrinth</strong>
+            <small>Master repetition</small>
+          </button>
+
+          <button class="kingdom-card" data-kingdom="array-arena">
+            <span>03</span>
+            <strong>Array Arena</strong>
+            <small>Conquer data structures</small>
+          </button>
+
+          <button class="kingdom-card" data-kingdom="logic-dungeon">
+            <span>04</span>
+            <strong>Logic Dungeon</strong>
+            <small>Defeat logical errors</small>
+          </button>
+
+          <button class="kingdom-card" data-kingdom="recursion-realm">
+            <span>05</span>
+            <strong>Recursion Realm</strong>
+            <small>Understand recursive paths</small>
+          </button>
+
+          <button class="kingdom-card" data-kingdom="function-fortress">
+            <span>06</span>
+            <strong>Function Fortress</strong>
+            <small>Unlock reusable power</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- 04: SKILL TREE -->
+      <section id="skill-tree-section" class="chapter skills-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">CHAPTER 04 · AWAKEN YOUR POTENTIAL</p>
+          <h2>THE ANCIENT <span>SKILL TREE</span></h2>
+          <p>Every challenge you conquer unlocks new abilities.</p>
+        </div>
+
+        <div class="skill-tree-art reveal">
+          <img
+            src="assets/images/skill_tree_sacred_grove_1797189803832.jpg"
+            alt="Sacred skill tree">
+        </div>
+
+        <div id="skillGrid" class="skill-grid">
+          <!-- Skill nodes will be created by JavaScript -->
+        </div>
+      </section>
+
+      <!-- 05: MISSIONS -->
+      <section id="kingdom-missions-section" class="chapter missions-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">CHAPTER 05 · YOUR QUEST BEGINS</p>
+          <h2>THE KINGDOM <span>MISSIONS</span></h2>
+          <p>Accept quests, solve corrupted code and earn experience.</p>
+        </div>
+
+        <div class="mission-board reveal">
+          <img src="assets/images/kingdom_syntax_forest_1796921341604.jpg" alt="Mission kingdom">
+        </div>
+
+        <div class="mission-toolbar">
+          <span>ACTIVE QUESTS</span>
+          <span id="missionCount">0 COMPLETED</span>
+        </div>
+
+        <div id="missionGrid" class="mission-grid">
+          <!-- Actual quests will be populated from JavaScript -->
+        </div>
+      </section>
+
+      <!-- 06: BOSS ARENA -->
+      <section id="boss-arena-section" class="chapter boss-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">CHAPTER 06 · FACE YOUR GREATEST FEAR</p>
+          <h2>THE <span>BOSS ARENA</span></h2>
+          <p>Only the strongest debuggers can defeat the corrupted guardians.</p>
+        </div>
+
+        <div class="boss-art reveal">
+          <img src="assets/images/battle_arena_colosseum_1797189803100.jpg" alt="Battle arena">
+          <div class="boss-overlay">
+            <p>THE GUARDIANS HAVE AWAKENED</p>
+            <h3>PREPARE FOR BATTLE</h3>
+            <button id="bossChallenge" class="primary-button">
+              ENTER THE ARENA
+            </button>
+          </div>
+        </div>
+
+        <div class="boss-monster reveal">
+          <img src="assets/images/monster_arena_boss_1796925246186.jpg" alt="Arena boss">
+        </div>
+
+        <div id="bossGrid" class="boss-grid">
+          <!-- Boss battles will be populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- 07: LIBRARY -->
+      <section id="library-section" class="chapter library-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">CHAPTER 07 · KNOWLEDGE IS POWER</p>
+          <h2>THE GRAND <span>LIBRARY</span></h2>
+          <p>Study. Practise. Master every programming discipline.</p>
+        </div>
+
+        <div class="library-art reveal">
+          <img src="assets/images/library_grand_sanctuary_1797189804302.jpg" alt="Grand library">
+        </div>
+
+        <div class="library-toolbar">
+          <input id="lessonSearch" type="search" placeholder="Search lessons...">
+          <select id="libraryLanguage">
+            <option value="all">All Languages</option>
+            <option value="java">Java</option>
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+          </select>
+        </div>
+
+        <div id="libraryGrid" class="library-grid">
+          <!-- Lessons will be populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- 08: PLAYGROUND -->
+      <section id="playground-section" class="chapter playground-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">CHAPTER 08 · EXPERIMENT WITHOUT FEAR</p>
+          <h2>THE ARCANE <span>PLAYGROUND</span></h2>
+          <p>Your personal forge. Write code, experiment and learn.</p>
+        </div>
+
+        <div class="playground-art reveal">
+          <img src="assets/images/playground_arcane_forge_1797189804127.jpg" alt="Arcane coding forge">
+        </div>
+
+        <div class="editor-panel reveal">
+          <div class="editor-toolbar">
+            <select id="codeLanguage">
+              <option value="javascript">JavaScript</option>
+              <option value="html">HTML</option>
+              <option value="css">CSS</option>
+              <option value="java">Java</option>
+              <option value="python">Python</option>
+            </select>
+
+            <div>
+              <button id="runCode" class="primary-button">▶ RUN CODE</button>
+              <button id="resetCode" class="secondary-button">RESET</button>
+            </div>
+          </div>
+
+          <textarea id="codeInput" spellcheck="false">// Welcome, adventurer!
+// Write your code here...
+
+console.log("The Codeverse awaits!");
+</textarea>
+
+          <div class="output-heading">CONSOLE OUTPUT</div>
+          <pre id="codeOutput">Your output will appear here...</pre>
+        </div>
+      </section>
+
+      <!-- 09: PROGRESS -->
+      <section id="progress-section" class="chapter progress-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">CHAPTER 09 · YOUR LEGACY</p>
+          <h2>THE ADVENTURER'S <span>JOURNEY</span></h2>
+          <p>Every bug defeated brings you closer to mastery.</p>
+        </div>
+
+        <div class="progress-art reveal">
+          <img src="assets/images/progress_adventurer_sanctuary_1797189804050.jpg" alt="Adventurer sanctuary">
+        </div>
+
+        <div class="profile-panel">
+          <img src="assets/images/adventurer_debugger_avatar_1796921343436.jpg" alt="Adventurer avatar">
+
+          <div>
+            <span>YOUR ADVENTURER</span>
+            <h3>Wandering Debugger</h3>
+            <p id="playerTitle">Apprentice Debugger</p>
+          </div>
+        </div>
+
+        <div class="progress-stats">
+          <article>
+            <small>TOTAL EXPERIENCE</small>
+            <strong id="totalXP">0 XP</strong>
+          </article>
+
+          <article>
+            <small>ADVENTURER LEVEL</small>
+            <strong id="totalLevel">1</strong>
+          </article>
+
+          <article>
+            <small>QUESTS COMPLETED</small>
+            <strong id="totalQuests">0</strong>
+          </article>
+
+          <article>
+            <small>BOSSES DEFEATED</small>
+            <strong id="totalBosses">0</strong>
+          </article>
+        </div>
+
+        <div class="xp-panel">
+          <div class="xp-label">
+            <span>EXPERIENCE PROGRESS</span>
+            <span id="xpProgressText">0 / 250 XP</span>
+          </div>
+          <div class="xp-track">
+            <div id="xpProgress"></div>
+          </div>
+        </div>
+
+        <div class="honors-panel">
+          <h3>ACHIEVEMENTS & HONORS</h3>
+          <div id="achievementGrid"></div>
+        </div>
+
+        <div class="journal-panel">
+          <h3>YOUR DEBUGGING JOURNAL</h3>
+          <div id="journalEntries">
+            Your adventure history will appear here.
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="footer-brand">DEBUG QUEST</div>
+      <p>THE BATTLE AGAINST BUGS</p>
+      <span>Every error is another opportunity to grow.</span>
+    </footer>
+
+  </div>
+
+  <!-- GLOBAL MODAL -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION -->
+  <div id="toast" class="toast"></div>
+
+<script src="js/app.js"></script>
+<script src="js/compiler.js"></script>
+
+</body>
+</html>
